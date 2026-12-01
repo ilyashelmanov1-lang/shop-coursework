@@ -77,7 +77,7 @@ public class CsvSalesReader {
                     fields.get(2),
                     new BigDecimal(fields.get(3).trim()),
                     fields.get(4));
-        } catch (IllegalArgumentException exception) {
+        } catch (DateTimeParseException | IllegalArgumentException exception) {
             throw new SalesAppException("Строка " + lineNumber
                     + ": " + exception.getMessage(), exception);
         }
