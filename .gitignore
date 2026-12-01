@@ -27,3 +27,6 @@ Thumbs.db
 
 # Local application configuration
 app.properties
+
+# Gradle wrapper
+!gradle/wrapper/gradle-wrapper.jar
