@@ -14,7 +14,7 @@ import java.util.Scanner;
  */
 public class ConsoleUI {
 
-    private static final String APP_TITLE = "Интернет-магазин (main)";
+private static final String APP_TITLE = "Интернет-магазин";
 
     private final ShopService shopService;
     private final Scanner scanner;
