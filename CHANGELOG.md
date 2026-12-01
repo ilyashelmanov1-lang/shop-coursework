@@ -12,3 +12,9 @@
 - Файл исключений `.gitignore`.
 - Документация `README.md` и `CHANGELOG.md`.
 - Скрипты сборки и запуска `run.cmd` и `run.sh`.
+
+## [0.2] - 2026-12-01
+
+### Added
+
+- Модели предметной области: Category, Product, Customer.
