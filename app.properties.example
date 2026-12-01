@@ -1,0 +1,12 @@
+# Путь к входному CSV-файлу
+csv.input.path=./data/sales.csv
+# ID продукта для фильтрации
+filter.product.id=P-456
+# Количество записей для топа
+report.top.sales.count=10
+# Разделитель в CSV ( , или ; )
+csv.separator=,
+# Вывод: STDOUT или FILE
+report.output=STDOUT
+# Путь к файлу отчёта (используется при report.output=FILE)
+report.file.path=./build/sales-report.txt
