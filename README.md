@@ -1,7 +1,13 @@
 # Интернет-магазин — Maven-проект
 
-Учебный проект по лабораторной работе №2. Исходный код перенесён из
-лабораторной работы №1 и оформлен как Maven-проект.
+Учебный проект по лабораторной работе №2 (Maven). Исходный код перенесён из
+лабораторной работы №1 и разделён на два модуля.
+
+## Модули
+
+- `module-core` — бизнес-логика: сущности `Product`, `Category`, `Customer`,
+  сервис `ShopService`, демонстрационные данные.
+- `module-cli` — консольный интерфейс `ConsoleUI` и точка входа `Main`.
 
 ## Требования
 
@@ -15,10 +21,17 @@ mvn clean test
 mvn package
 ```
 
-Исполняемый JAR собирается плагином Shade:
+Fat-JAR собирается плагином Shade:
 
 ```sh
-java -jar target/shop-app-1.0-SNAPSHOT.jar
+java -jar module-cli/target/module-cli-1.0-SNAPSHOT.jar
+```
+
+Профиль `prod` собирает исполняемый архив через Assembly Plugin:
+
+```sh
+mvn package -Pprod
+java -jar module-cli/target/module-cli-prod-jar-with-dependencies.jar
 ```
 
 ## Полезные команды
@@ -26,29 +39,27 @@ java -jar target/shop-app-1.0-SNAPSHOT.jar
 ```sh
 mvn compile                 # компиляция
 mvn test                    # тесты + отчёт JaCoCo
-mvn package                 # сборка fat-JAR
 mvn install                 # установка в локальный репозиторий
 mvn dependency:tree         # дерево зависимостей
-mvn clean                   # очистка
+mvn clean install -DskipTests
 ```
 
-Отчёт о покрытии: `target/site/jacoco/index.html`.
+Отчёт о покрытии: `module-core/target/site/jacoco/index.html`.
 
 ## Зависимости и плагины
 
 - JUnit 5 (`org.junit.jupiter:junit-jupiter:5.10.2`);
 - JANSI 2.4.2;
-- maven-compiler-plugin 3.13.0;
 - maven-surefire-plugin 3.2.5;
 - maven-shade-plugin 3.5.1;
+- maven-assembly-plugin 3.7.1 (профиль `prod`);
 - jacoco-maven-plugin 0.8.12.
 
 ## Ветки репозитория
 
 - `main` — лабораторная работа №1;
 - `maven` — этот проект;
-- `gradle` — аналогичный проект на Gradle;
-- `lab3` — лабораторная работа №3.
+- `gradle` — аналогичный проект на Gradle.
 
 ## Автор
 
