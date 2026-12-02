@@ -65,7 +65,7 @@ git reset --hard <commit>
 ## Удалённый репозиторий
 
 ```sh
-git remote add origin https://github.com/Asayw/shop-coursework.git
+git remote add origin https://github.com/ilyashelmanov1-lang/shop-coursework.git
 git push -u origin main
 git push origin --all
 git push origin --tags
